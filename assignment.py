@@ -3,43 +3,76 @@
 
 # Exercise 1
 Queue = []
+for x in range(5):
+    Queue.append(-1)
 HeadPointer = -1
 TailPointer = -1
 NumberItems = 0
-# Write code here to fill Queue with 5 elements, all -1
 
 
 def IsEmpty():
-    # Write your code here
-    pass
+    global NumberItems
+    if NumberItems == 0:
+        return True
+    return False
 
 
 def IsFull():
-    # Write your code here
-    pass
+    global NumberItems
+    if NumberItems == 5:
+        return True
+    return False
 
 
 # Exercise 2
 def Enqueue(Data):
-    # Write your code here
-    pass
+    global Queue, HeadPointer, TailPointer, NumberItems
+    if NumberItems == 5:
+        return False
+    if NumberItems == 0:
+        HeadPointer = 0
+        TailPointer = 0
+    else:
+        TailPointer = TailPointer + 1
+        if TailPointer == 5:
+            TailPointer = 0
+    Queue[TailPointer] = Data
+    NumberItems = NumberItems + 1
+    return True
 
 
 # Exercise 3
 def Dequeue():
-    # Write your code here
-    pass
+    global Queue, HeadPointer, TailPointer, NumberItems
+    if NumberItems == 0:
+        return -1
+    DataToReturn = Queue[HeadPointer]
+    HeadPointer = HeadPointer + 1
+    if HeadPointer == 5:
+        HeadPointer = 0
+    NumberItems = NumberItems - 1
+    if NumberItems == 0:
+        HeadPointer = -1
+        TailPointer = -1
+    return DataToReturn
 
 
 # Exercise 4
 def Peek():
-    # Write your code here
-    pass
+    global Queue, HeadPointer, TailPointer
+    if IsEmpty() == True:
+        return -1
+    return Queue[HeadPointer]
 
 
 def ShowQueue():
-    # Write your code here
-    pass
+    global Queue, HeadPointer, TailPointer, NumberItems
+    String = ""
+    if IsEmpty() == True:
+        return String
+    for x in range(NumberItems):
+        String = String + f"{Queue[HeadPointer + (x-1)]} "
+    return String.strip()
 
 
 # Exercise 5
@@ -47,3 +80,11 @@ def Playlist(Songs, Plays):
     # Write your code here
     pass
 
+
+for x in [10, 20, 30, 40, 50]:
+    Enqueue(x)
+Dequeue()
+Dequeue()
+Enqueue(60)
+print(Peek())
+print(ShowQueue())
