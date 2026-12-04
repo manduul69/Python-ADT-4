@@ -82,17 +82,19 @@ def ShowQueue():
 # Exercise 5
 def Playlist(Songs, Plays):
     global Queue, HeadPointer, TailPointer, NumberItems
-    Queue = [-1, -1, -1, -1, -1]
+    Queue = []
+    for x in range(5):
+        Queue.append(-1)
     HeadPointer = -1
     TailPointer = -1
     NumberItems = 0
-    for song in songs:
-        Enqueue(song)
-    playedsongs = []
-    for x in range(plays):
-        currentsong = Dequeue()
-        if currentSong == -1:
+    for Song in Songs:
+        Enqueue(Song)
+    PlayedSongs = []
+    for x in range(Plays):
+        CurrentSong = Dequeue()
+        if CurrentSong == -1:
             break
-        playedsongs.append(currentsong)
-        Enqueue(currentsong)
-    return playedsongs
+        PlayedSongs.append(CurrentSong)
+        Enqueue(CurrentSong)
+    return PlayedSongs
