@@ -70,21 +70,29 @@ def ShowQueue():
     String = ""
     if IsEmpty() == True:
         return String
+    Index = HeadPointer
     for x in range(NumberItems):
-        String = String + f"{Queue[HeadPointer + (x-1)]} "
+        String = String + str(Queue[Index]) + " "
+        Index = Index + 1
+        if Index == 5:
+            Index = 0
     return String.strip()
 
 
 # Exercise 5
 def Playlist(Songs, Plays):
-    # Write your code here
-    pass
-
-
-for x in [10, 20, 30, 40, 50]:
-    Enqueue(x)
-Dequeue()
-Dequeue()
-Enqueue(60)
-print(Peek())
-print(ShowQueue())
+    global Queue, HeadPointer, TailPointer, NumberItems
+    Queue = [-1, -1, -1, -1, -1]
+    HeadPointer = -1
+    TailPointer = -1
+    NumberItems = 0
+    for song in songs:
+        Enqueue(song)
+    playedsongs = []
+    for x in range(plays):
+        currentsong = Dequeue()
+        if currentSong == -1:
+            break
+        playedsongs.append(currentsong)
+        Enqueue(currentsong)
+    return playedsongs
